@@ -1,0 +1,19 @@
+<header>
+  <h2>My Tasks</h2>
+  <p>
+    <select (change)="onChangeTasksFilter(filter.value)" #filter>
+      <option value="ALL">All</option>
+      <option value="OPEN">Open</option>
+      <option value="IN_PROGRESS">In_Progress</option>
+      <option value="">Done</option>
+    </select>
+  </p>
+</header>
+
+<ul>
+  @for (task of this.tasks(); track task) {
+    <li>
+      <app-task-item [task]="task" (dataChange)="onChangeTasksFilter(selectedFilter())" />
+    </li>
+  }   
+</ul>
